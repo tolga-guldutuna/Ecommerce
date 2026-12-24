@@ -113,6 +113,8 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Result updateOrder(String id, UpdateOrderRequestDto updateOrderRequestDto) {
         Order registeredOrder = orderRepository.findByIdAndStatusAndLocked(Long.parseLong(id), '1', '0');
+        if (registeredOrder == null)
+            return new ErrorResult(String.valueOf(HttpStatus.NOT_FOUND.value()), "Böyle bir nesne yok");
         Order updatedOrder = OrderMapper.orderUpdateMapper(updateOrderRequestDto, registeredOrder);
         orderRepository.save(updatedOrder);
         return new SuccessResult();

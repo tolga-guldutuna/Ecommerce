@@ -140,7 +140,7 @@ public class ProductServiceImpl implements ProductService {
                     newProduct.setCategory(category);
                 }
                 else {
-                    Category category = CategoryMapper.categoryCreateMapper(createProductRequestDto.getCategory());
+                    Category category = categoryRepository.findFirstByCategoryTitleIgnoreCaseAndStatusAndLocked(createProductRequestDto.getCategory().getCategoryTitle(), '1', '0');
                     newProduct.setCategory(category);
                 }
         }
@@ -152,6 +152,8 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Result updateProduct(String id, UpdateProductRequestDto updateProductRequestDto) {
         Product registeredProduct = productRepository.findByIdAndStatusAndLocked(Long.parseLong(id), '1', '0');
+        if (registeredProduct == null)
+            return new ErrorResult(String.valueOf(HttpStatus.NOT_FOUND.value()), "Böyle bir nesne yok");
         if (updateProductRequestDto.getPrice() != null) {
             UpdatePriceRequestDto updatePriceRequestDto = new UpdatePriceRequestDto();
             updatePriceRequestDto.setPrice(updateProductRequestDto.getPrice());
