@@ -28,7 +28,7 @@ public class OrderMapper {
 
     public static Order orderCreateMapper(CreateOrderRequestDto createOrderRequestDto) {
         Order order = new Order();
-        order.setProductIds(createOrderRequestDto.getProductIds().toString().replace("[","").replace("]",""));
+        order.setProductIds(String.join(",", createOrderRequestDto.getProductIds()));
         order.setAddress(createOrderRequestDto.getAddress());
         order.setOrderTotalPrice(createOrderRequestDto.getOrderTotalPrice());
         order.setAddedBy(0);
@@ -42,7 +42,7 @@ public class OrderMapper {
     }
 
     public static Order orderUpdateMapper(UpdateOrderRequestDto updateOrderRequestDto, Order updatedorder) {
-        updatedorder.setProductIds(updateOrderRequestDto.getProductIds().toString());
+        updatedorder.setProductIds(String.join(",", updateOrderRequestDto.getProductIds()));
         updatedorder.setAddress(updateOrderRequestDto.getAddress());
         updatedorder.setOrderTotalPrice(updateOrderRequestDto.getOrderTotalPrice());
         updatedorder.setModifiedBy(0);
@@ -77,7 +77,7 @@ public class OrderMapper {
         String[] product = orderDto.getProductIds().split(",");
         for (int i = 0; i < product.length; i++) {
             ResponseEntity<ProductDto> responseEntity = restTemplate
-                    .getForEntity("http://localhost:8081/product/" + product[i],
+                    .getForEntity("http://localhost:8081/product/" + product[i].replaceAll("[\\[\\]\\s]", ""),
                             ProductDto.class);
             responseEntity.getBody().toString();
             ProductDto productDto = responseEntity.getBody();

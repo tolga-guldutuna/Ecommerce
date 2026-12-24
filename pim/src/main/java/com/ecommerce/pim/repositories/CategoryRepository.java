@@ -38,6 +38,8 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     Category findByCategoryTitleAndStatusAndLocked(String categoryTitle, char status, char locked);
 
+    Category findFirstByCategoryTitleIgnoreCaseAndStatusAndLocked(String categoryTitle, char status, char locked);
+
     Category deleteByCategoryTitle(String categoryTitle);
 
     boolean existsCategoryByIdAndStatusAndLocked(Long id, char status, char locked);
